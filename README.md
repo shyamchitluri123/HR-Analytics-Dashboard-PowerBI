@@ -3,17 +3,19 @@
 ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
 ![Excel](https://img.shields.io/badge/Excel-Dataset-green)
 ![DAX](https://img.shields.io/badge/DAX-Measures-blue)
-![Status](https://img.shields.io/badge/Project-Completed-brightgreen)
+![Project](https://img.shields.io/badge/Project-HR%20Analytics-brightgreen)
 
-## Project Overview
+## 1. Project Overview
 
 The HR Analytics Dashboard is an interactive Business Intelligence project developed using Microsoft Power BI to analyze employee information and HR operations.
 
-The dashboard provides insights into workforce distribution, recruitment performance, employee attrition, attendance, and performance indicators.
+The dashboard provides meaningful insights into workforce distribution, recruitment performance, employee attrition, attendance, and performance indicators.
 
-The main objective is to help HR teams monitor workforce trends, identify employee-related challenges, and support management decision-making through data-driven insights.
+The primary objective is to help HR teams monitor workforce trends, identify employee-related challenges, and support management decision-making through data-driven insights.
 
-## Project Objectives
+The project consists of four interactive dashboards covering different aspects of Human Resource Management.
+
+## 2. Project Objectives
 
 - Analyze employee demographics and workforce distribution.
 - Monitor employee hiring trends and recruitment performance.
@@ -23,23 +25,23 @@ The main objective is to help HR teams monitor workforce trends, identify employ
 - Provide interactive dashboards for HR reporting.
 - Support workforce planning and management decisions.
 
-## Tools & Technologies
+## 3. Tools & Technologies
 
 | Technology | Purpose |
 |---|---|
-| Microsoft Power BI | Dashboard development |
+| Microsoft Power BI | Dashboard development and visualization |
 | Power Query | Data cleaning and transformation |
 | DAX | KPI calculations and measures |
 | Microsoft Excel | Dataset preparation |
 | Data Modelling | Establishing table relationships |
 
-## Dashboard Modules
+## 4. Dashboard Modules
 
-### 1. Executive HR Overview
+### 4.1 Executive HR Overview
 
-Provides an overall view of employee demographics and workforce distribution.
+**Objective:** Provide an overall view of employee demographics and workforce distribution.
 
-**Key Metrics:**
+**Key Performance Indicators:**
 - Total Employees
 - Active Employees
 - New Joiners
@@ -56,11 +58,15 @@ Provides an overall view of employee demographics and workforce distribution.
 - Annual Hiring Trend
 - Employment Type Distribution
 
-### 2. Recruitment Analytics
+**Business Purpose:**
 
-Analyzes recruitment activities and hiring performance.
+Helps HR managers understand workforce composition, employee distribution, demographic patterns, and hiring trends.
 
-**Key Metrics:**
+### 4.2 Recruitment Analytics
+
+**Objective:** Analyze recruitment activities and monitor hiring performance.
+
+**Key Performance Indicators:**
 - Total Open Positions
 - Candidates Interviewed
 - Candidates Selected
@@ -74,13 +80,17 @@ Analyzes recruitment activities and hiring performance.
 - Recruitment Funnel
 - Source of Hire Analysis
 - Recruitment Status by Location
-- Offer Acceptance Status
+- Offer Acceptance Status by Department
 
-### 3. Attrition & Retention Analysis
+**Business Purpose:**
 
-Provides insights into employee exits and retention patterns.
+Helps identify recruitment trends, monitor candidate progression, understand recruitment sources, and evaluate hiring effectiveness.
 
-**Key Metrics:**
+### 4.3 Attrition & Retention Analysis
+
+**Objective:** Understand employee exits and identify attrition patterns.
+
+**Key Performance Indicators:**
 - Total Attrition
 - Attrition Rate
 - Voluntary Attrition
@@ -96,11 +106,15 @@ Provides insights into employee exits and retention patterns.
 - Attrition Reasons Analysis
 - Voluntary vs Involuntary Attrition
 
-### 4. Attendance & Performance Insights
+**Business Purpose:**
 
-Analyzes employee attendance, leave patterns, and performance indicators.
+Helps HR teams identify departments with higher employee exits, understand attrition patterns, and recognize potential employee retention challenges.
 
-**Key Metrics:**
+### 4.4 Attendance & Performance Insights
+
+**Objective:** Analyze employee attendance, leave patterns, and performance indicators.
+
+**Key Performance Indicators:**
 - Average Attendance Percentage
 - Average Performance Rating
 - Total Leave Days
@@ -114,36 +128,46 @@ Analyzes employee attendance, leave patterns, and performance indicators.
 - Performance vs Attendance Correlation
 - Top and Bottom Performing Departments
 
-## Dataset Description
+**Business Purpose:**
 
-The project uses a sample HR dataset covering the following categories:
+Helps management understand employee attendance patterns, analyze leave utilization, and evaluate employee performance across departments.
 
-**Employee Information**
+## 5. Dataset Description
+
+The project uses a sample HR dataset containing employee and HR-related information.
+
+The dataset covers the following categories:
+
+### Employee Information
 - Employee ID
 - Employee Name
 - Gender
 - Age
+- Age Group
 - Department
 - Designation
+- Manager
 - Employment Type
 - Location
 - Date of Joining
 - Employee Status
 - Exit Date
+- Experience Level
 - Salary
 - Performance Rating
 
-**Recruitment Information**
+### Recruitment Information
 - Requisition ID
+- Open Position
 - Candidate ID
 - Interview Date
 - Recruitment Stage
 - Offer Released Date
-- Offer Acceptance Status
+- Offer Accepted
 - Joining Status
 - Source of Hire
 
-**Attendance Information**
+### Attendance Information
 - Employee ID
 - Working Days
 - Present Days
@@ -151,69 +175,138 @@ The project uses a sample HR dataset covering the following categories:
 - Attendance Percentage
 - Work Mode
 
-**Attrition Information**
+### Attrition Information
 - Attrition Type
 - Attrition Reason
 - Exit Interview Rating
 
-*Note: This is sample project data. Confirm the actual record count and fields against the uploaded dataset.*
+**Note:** This project uses sample data for demonstration and analytical purposes.
 
-## Data Modelling
+## 6. Data Cleaning & Transformation
 
-The project follows a recommended Star Schema approach to organize employee information and HR-related transactions.
+Data preparation was performed using Power Query in Power BI.
 
-**Dimension Tables**
+The major activities include:
+
+1. Imported the HR dataset into Power BI.
+2. Checked and corrected column data types.
+3. Removed duplicate records wherever appropriate.
+4. Handled missing and null values.
+5. Standardized department and location names.
+6. Created age groups for demographic analysis.
+7. Prepared date-related columns for historical analysis.
+8. Validated employee status and exit information.
+9. Checked numerical fields such as salary, working days, and attendance.
+
+## 7. Data Modelling
+
+The project uses a structured data modelling approach to organize employee information and HR-related transactions.
+
+A Star Schema is the recommended modelling approach.
+
+**Dimension Tables:**
 - DimEmployee
 - DimDate
 - DimDepartment
 - DimLocation
 
-**Fact Tables**
+**Fact Tables:**
 - FactRecruitment
 - FactAttendance
 - FactAttrition
 - FactPerformance
 
-A dedicated Date Dimension supports historical reporting and time-based analysis.
+A dedicated Date Dimension supports historical reporting, monthly analysis, and Year-to-Date calculations.
 
-Refer to the Data Model Diagram in the Documentation folder for the implemented relationships.
+The actual table structure and relationships are documented in the Data Model Diagram.
 
-## DAX Measures
+## 8. DAX Measures
 
-DAX is used to calculate HR metrics and KPIs.
+DAX (Data Analysis Expressions) was used to create calculated measures and KPIs for the HR dashboards.
 
 Important measures include:
 
+### Employee Metrics
 - Total Employees
 - Active Employees
 - New Joiners
 - Exit Count
-- Attrition Rate
-- Retention Rate
+- Average Employee Age
+
+### Recruitment Metrics
 - Open Positions
 - Candidates Interviewed
 - Candidates Selected
+- Positions Filled
 - Offer Acceptance Rate
+- Average Time to Hire
+
+### Attrition Metrics
+- Attrition Rate
+- Retention Rate
+- Voluntary Attrition
+- Involuntary Attrition
+- Monthly Attrition Count
+
+### Attendance & Performance Metrics
 - Attendance Percentage
+- Total Leave Days
 - Average Performance Rating
+- High Performers Count
+
+### Time Intelligence
 - Monthly Hiring Count
 - Monthly Attrition Count
-- Year-to-Date Metrics
+- Year-to-Date Hiring
+- Year-to-Date Attrition
 
-Detailed formulas and explanations are available in the Documentation folder.
+Detailed formulas and calculation explanations are available in the Documentation folder.
 
-## Interactive Features
+## 9. Interactive Features
 
-- Department-wise filtering
-- Location-based filtering
-- Gender-based filtering
+The dashboard includes interactive features to improve the user experience.
+
+- Department-wise slicers
+- Location-based filters
+- Gender-based filters
 - Date and year slicers
-- Employment type filtering
+- Employment type filters
 - Interactive charts and visuals
-- Cross-filtering between dashboard visuals
+- Cross-filtering between visuals
 - Dashboard page navigation
 
-## Repository Structure
+These features allow users to analyze HR information from different perspectives.
+
+## 10. Business Benefits
+
+- Provides centralized HR reporting.
+- Improves workforce visibility.
+- Helps monitor recruitment performance.
+- Identifies employee attrition patterns.
+- Supports attendance monitoring.
+- Provides employee performance insights.
+- Reduces manual reporting efforts.
+- Supports data-driven workforce planning.
+
+## 11. Project Screenshots
+
+### 11.1 Executive HR Overview
+
+![HR Overview](Dashboards/Screenshots/HR_Overview.png)
+
+### 11.2 Recruitment Analytics
+
+![Recruitment Analytics](Dashboards/Screenshots/Recruitment_Analytics.png)
+
+### 11.3 Attrition & Retention Analysis
+
+![Attrition and Retention](Dashboards/Screenshots/Attrition_Retention.png)
+
+### 11.4 Attendance & Performance Insights
+
+![Attendance and Performance](Dashboards/Screenshots/Attendance_Performance.png)
+
+## 12. Repository Structure
 
 ```text
 HR-Analytics-Dashboard-PowerBI/
@@ -224,11 +317,12 @@ HR-Analytics-Dashboard-PowerBI/
 ├── PowerBI/
 │   └── HR_Analytics_Dashboard.pbix
 │
-├── Screenshots/
-│   ├── HR_Overview.png
-│   ├── Recruitment_Analytics.png
-│   ├── Attrition_Retention.png
-│   └── Attendance_Performance.png
+├── Dashboards/
+│   └── Screenshots/
+│       ├── HR_Overview.png
+│       ├── Recruitment_Analytics.png
+│       ├── Attrition_Retention.png
+│       └── Attendance_Performance.png
 │
 ├── Documentation/
 │   ├── HR_Analytics_Project_Documentation.pdf
@@ -238,54 +332,54 @@ HR-Analytics-Dashboard-PowerBI/
 └── README.md
 ```
 
-## Project Screenshots
+## 13. How to Use This Project
 
-### Executive HR Overview
-![HR Overview](Screenshots/HR_Overview.png)
+1. Clone or download this GitHub repository.
+2. Install Microsoft Power BI Desktop.
+3. Open the Power BI file from the PowerBI folder.
+4. If required, update the dataset source path.
+5. Refresh the data.
+6. Explore all four interactive dashboard pages.
 
-### Recruitment Analytics
-![Recruitment Analytics](Screenshots/Recruitment_Analytics.png)
-
-### Attrition & Retention
-![Attrition and Retention](Screenshots/Attrition_Retention.png)
-
-### Attendance & Performance
-![Attendance and Performance](Screenshots/Attendance_Performance.png)
-
-## Business Benefits
-
-- Provides centralized HR reporting.
-- Improves workforce visibility.
-- Helps monitor recruitment performance.
-- Identifies employee attrition patterns.
-- Supports attendance monitoring.
-- Provides employee performance insights.
-- Supports data-driven workforce planning.
-
-## Future Enhancements
+## 14. Future Enhancements
 
 - Predictive employee attrition analysis.
 - Automated HR reporting.
 - Real-time HR data integration.
 - Advanced workforce forecasting.
 - Employee-level drill-through reports.
+- Integration with HR management systems.
 
-## How to Use This Project
+## 15. Project Deliverables
 
-1. Clone or download this repository.
-2. Download and install Microsoft Power BI Desktop.
-3. Open the `.pbix` file from the PowerBI folder.
-4. If required, update the dataset source path.
-5. Refresh the data.
-6. Explore the four interactive dashboard pages.
+The project repository contains the following deliverables:
 
-## Author
+1. Power BI Dashboard (.pbix)
+2. Sample HR Dataset (.xlsx / .csv)
+3. Project Documentation (.pdf)
+4. DAX Measures Documentation (.pdf)
+5. Data Model Diagram (.png)
+6. Dashboard Screenshots (.png)
+
+## 16. Conclusion
+
+The HR Analytics Dashboard demonstrates how Microsoft Power BI can transform raw HR data into meaningful business insights.
+
+By combining employee information, recruitment metrics, attrition analysis, attendance records, and performance indicators, the project provides a centralized reporting solution for HR management.
+
+The dashboard supports workforce analysis, recruitment monitoring, employee retention analysis, and performance evaluation.
+
+This project demonstrates practical skills in data cleaning, Power Query, DAX, data modelling, KPI development, and interactive dashboard creation.
+
+## 17. Author
 
 **Shyam Sundhar Gupta**
 
-Project: HR Analytics Dashboard Using Power BI
+**Project:** HR Analytics Dashboard Using Power BI
 
-Domain: Data Analytics & Business Intelligence
+**Domain:** Data Analytics & Business Intelligence
+
+**Technologies:** Power BI | DAX | Power Query | Excel
 
 ---
 
